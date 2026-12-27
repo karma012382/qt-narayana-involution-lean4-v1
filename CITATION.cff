@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this work using the metadata below."
+type: software
+title: "Exchange involutions for the q,t-Narayana polynomials"
+version: "1.0.0"
+date-released: 2026-12-27
+authors:
+  - family-names: Kim
+    given-names: Kangsu
+    affiliation: "KΛRMA Research"
+    email: "KARMA082@proton.me"
+    orcid: "https://orcid.org/0009-0003-3133-8151"
+abstract: >-
+  For the q,t-Narayana polynomials we give involutions that exchange area and bounce inside each fixed rectangle. At widths four and five the construction is direct: noncrossing partitions become multisets of noncrossing chords of a pentagon and of a hexagon, and a reflection of the polygon exchanges the two statistics. These are the next two cases of Open Problem 4.1 of Cainelli et al. [1], who settled width three. For every width k one finite table, depending only on k, gives an exchanging involution at all heights; the table pairs terms of equal rank, and its existence for general k is deduced from the known q,t-symmetry [4,5]. We also determine the reduced denominator of the generating series in the excess length. Lean proves the exchange at widths four through seven without assumptions and reduces general exchange to a finite balance identity. A direct construction for every width, as asked in qtBench Problem 4 [2], remains open.
+repository-code: "https://github.com/karma012382/qt-narayana-involution-lean4-v1"
+license: MIT
