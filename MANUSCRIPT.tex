@@ -36,7 +36,7 @@
 {\color{ink}\LARGE\bfseries \paperTitle\par}
 \medskip
 {\large \paperAuthor}\quad K$\Lambda$RMA Research\\
-ORCID 0009-0003-3133-8151\quad \texttt{KARMA082@proton.me}
+ORCID 0009-0003-3133-8151\quad \texttt{KARMA082@proton.me}\quad v1.0.1\quad 30 December 2026
 \end{center}
 {\color{ink}\hrule}
 
@@ -71,7 +71,7 @@ The row of $w$ is its summand in (1). The direction of gap $s$ is $(h_s,\ell_s)$
 
 \section{Widths four and five: reflecting a polygon}
 
-Open Problem 4.1 of [1] asks for an exchanging bijection that proves $N_{n,k}(q,t)=N_{n,k}(t,q)$. Here $N_{n,k}(q,t)$ is the sum of $q^{\mathrm{skip}}t^{\mathrm{mingarc}}$ over the noncrossing partitions of $[n]$ into $n-k+1$ blocks, so $G_k$ is the sum of $z^m N_{k+m,k}$. For $k\le2$ this is trivial, and [1] solves $k=3$ by a bijection that exchanges skip with another statistic of [1], called leap. This section treats $k=4$ and $k=5$. The bijections act on the noncrossing partitions of $[n]$ into $n-k+1$ blocks and exchange skip and mingarc. They do not use the $q,t$-symmetry. Since (skip, mingarc) generates $N_{n,k}(q,t)$ by [1, Appendix A.4], they also prove it at these two widths. They are independent of the finite table of the later sections and may differ from it pointwise.
+Open Problem 4.1 of [1] asks for an exchanging bijection that proves $N_{n,k}(q,t)=N_{n,k}(t,q)$. Here $N_{n,k}(q,t)$ is the sum of $q^{\mathrm{skip}}t^{\mathrm{mingarc}}$ over the noncrossing partitions of $[n]$ into $n-k+1$ blocks, so $G_k$ is the sum of $z^m N_{k+m,k}$. For $k\le2$ this is trivial, and [1] solves $k=3$ by a bijection that exchanges skip with another statistic of [1], called leap. This section treats $k=4$ and $k=5$. The bijections act on the noncrossing partitions of $[n]$ into $n-k+1$ blocks and exchange skip and mingarc. They do not use the $q,t$-symmetry. Since (skip, mingarc) generates $N_{n,k}(q,t)$ by [1, Appendix A.4], they also prove it at these two widths. They are separate from the finite table of the later sections and may differ from it pointwise.
 
 \textbf{Chords.} Take a convex $(k+1)$-gon with vertices $0,1,\dots,k$ in cyclic order. A chord $ij$ joins two vertices. Sides count as chords, so the pentagon has 10 chords and the hexagon has 15. Two chords cross if they meet inside the polygon, that is, if their endpoints alternate. Give every chord a weight in $\mathbb N^2$.
 
@@ -212,11 +212,11 @@ For the toggle $\tau$, find the first extra slot $u\in B_w$ belonging to $S$ or 
 This is the involution principle of Garsia and Milne [8], applied to $\mu$ and $\tau$; see also [9]. Iterate $\Phi=\tau\mu$ to the first positive return to $E$. At fixed $m$ each vector entry is at most $m$, so this permutation returns in finite time. For $y=\Phi^N x$ the first return from $x$, the relation $\Phi^{-1}=\tau\Phi\tau$ gives $\Phi^i y=\tau\Phi^{N-i}x$ for $0\le i\le N$. The toggle $\tau$ fixes $E$ pointwise and preserves its complement, so $\Phi^i y$ is outside $E$ for $0<i<N$. Thus the reverse first return takes the same time. The last toggle is trivial because its output lies in $E$, and each of the other $N-1$ toggles changes the parity. If $a$ pairings preserve parity, there are $(N-a)+(N-1)$ parity changes. Both endpoints are even, hence $a$ is odd. Reading out the gaps and inverting the stack encoding therefore exchanges the two statistics.
 
 \section{Formal scope and reproduction}
-The Lean proof at width six uses column coordinates, and the one at width seven certifies (4) on 132 words and 43 slots. The Lean exchange theorems at widths four, five, six and seven are unconditional for every admissible length. The general Lean result assumes (4) and also proves its equivalence to coefficient symmetry. Lean proves the integer nonvanishing identity underlying (3). The passage to residues and the Macdonald argument are proved above on paper. A purely combinatorial derivation of the general balance identity remains open here. Table 2 of [2] records a proposal by OpenAI for Problem 4, without code and still under assessment by the authors of [2]. No public copy was available on 27 December 2026.
+The Lean proof at width six uses column coordinates, and the one at width seven certifies (4) on 132 words and 43 slots. The Lean exchange theorems at widths four, five, six and seven are unconditional for every admissible length. The general Lean result assumes (4) and also proves its equivalence to coefficient symmetry. Lean proves the integer nonvanishing identity underlying (3). The passage to residues and the Macdonald argument are proved above on paper. A purely combinatorial derivation of the general balance identity remains open here. Table 2 of [2] records a proposal by OpenAI for Problem 4, without code and still under assessment by the authors of [2].
 
 As an example of the first return map $\Phi$, at width seven the partition {\thinmuskip=1mu $(1,10,11)|(2,6,7,8,9)|(3)|(4)|(5)$} returns after seven iterations as $(1,2,3,4)|(5,6,7)|(8)|(9)|(10,11)$, changing $(11,0)$ to $(0,11)$.
 
-The integer checker \code{verify.py} independently enumerates 26,754 partitions for $1\le k\le7$, $0\le m\le4$, checks the two coordinate conversions and tests both composition and statistics. For example at width seven the five sizes contribute 1, 28, 336, 2520 and 13860 inputs. These tests exercise the uniform rule. Run \code{python -I -B -X utf8 verify.py} from the unpacked directory. Append \code{--force-fail} to test error detection (exit status 1).
+The integer checker \code{verify.py} enumerates 26,754 partitions for $1\le k\le7$, $0\le m\le4$, checks the two coordinate conversions and tests both composition and statistics. For example at width seven the five sizes contribute 1, 28, 336, 2520 and 13860 inputs. These tests exercise the uniform rule. Run \code{python -I -B -X utf8 verify.py} from the unpacked directory. Append \code{--force-fail} to test error detection (exit status 1).
 
 \section*{AI use}
 

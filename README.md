@@ -4,7 +4,8 @@ For the q,t-Narayana polynomials we give involutions that exchange area and boun
 
 Kangsu Kim (KΛRMA Research)  
 ORCID 0009-0003-3133-8151  
-KARMA082@proton.me
+KARMA082@proton.me  
+Version 1.0.1 · 2026-12-30 · MIT
 
 ## Results and files
 

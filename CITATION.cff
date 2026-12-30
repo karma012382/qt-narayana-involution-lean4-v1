@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Please cite this work using the metadata below."
 type: software
 title: "Exchange involutions for the q,t-Narayana polynomials"
-version: "1.0.0"
-date-released: 2026-12-27
+version: "1.0.1"
+date-released: 2026-12-30
 authors:
   - family-names: Kim
     given-names: Kangsu

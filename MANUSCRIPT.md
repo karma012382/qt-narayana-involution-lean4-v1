@@ -2,7 +2,8 @@
 
 Kangsu Kim (KΛRMA Research)  
 ORCID 0009-0003-3133-8151  
-KARMA082@proton.me
+KARMA082@proton.me  
+Version 1.0.1 · 30 December 2026
 
 ## Abstract
 
@@ -14,12 +15,10 @@ Write $k\ge1$, $n=k+m$, $r=k-1$ and $H=m+1$. We call $m$ the excess length. We t
 We call nonmaxima starts and nonminima ends. List the nonmaxima $x_i$ and nonminima $p_i$ of the blocks separately in increasing order. Put $X_i=x_i-i$, $P_i=p_i-i$. Both lists of shifted coordinates are weakly increasing, with $0\le X_i<P_i\le H$. Indeed the first $i$ ends have distinct earlier starts. Conversely read the vertices in order, closing the most recent open block at an end and otherwise starting a new block, then opening the current block if this vertex is a start. The strict inequalities ensure availability. Choosing any earlier block would force a crossing, and the stack rule prevents crossings.
 
 Set $K_j=\#\{i:X_i<P_j\}$. Starting at $j=1$, record $j$ in $J$ and replace it by $K_j+1$ while $j\le r$. Since $X_i\le X_j<P_j$ for $i\le j$, we have $K_j\ge j$, so the index strictly increases. An end $p_j$ is selected if $j\in J$. Define
-
-```math
+$$
 \alpha=\sum_i(P_i-X_i-1),\qquad
 \beta=\sum_{j\in J}(H-P_j+r-K_j).
-```
-
+$$
 Here skip counts the vertices skipped inside the arcs. For mingarc [1, Appendix A.4], let $u_1<\cdots<u_H$ and $c_1<\cdots<c_H$ be the block minima and maxima, put $u_{H+1}=n+1$, and repeat $c_s$ exactly $u_{s+1}-u_s-1$ times to get $y_1\le\cdots\le y_r$. Scan the candidate arcs $[x_i,y_i]$ from left to right, keep the first, and then always the earliest one whose $x_i$ is larger than the last kept endpoint. Then mingarc is the sum of $n-y_i$ over the kept arcs.
 
 Before $p_j$ there are $P_j$ block minima. The corresponding candidate endpoint in the mingarc rule is the $P_j$-th block maximum. It equals $P_j+K_j$, since exactly the first $K_j$ nonmaxima lie strictly below this number and the others lie strictly above it. The next available start has index $K_j+1$. Thus the second sum adds $n$ minus the selected endpoints, precisely mingarc.
@@ -30,16 +29,15 @@ Our rectangle has width $k$ and height $H$. Use column bottoms $(0,X_1,\ldots,X_
 Let $G_k=\sum_{m\ge0}z^m\sum q^\alpha t^\beta$, summing over the partitions just defined. Merge the shifted lists, reading $P$ before $X$ on ties. The resulting word $w$ is Dyck, with $X$ the up step. Include endpoints $0,H$ and take successive differences, subtracting one at each $XP$ transition. The resulting $2r+1$ gaps $g_0,\ldots,g_{2r}$ are arbitrary nonnegative integers. Indeed restoring the strict jumps gives the tie rule, and the Dyck property gives $X_i<P_i$. At $r=0$ use just the gap $H-1$.
 
 Let $b_w=(d_w,a_w,c_w)$ be $(m,\alpha,\beta)$ with zero gaps. Then $d_w$ is the number of peaks minus one for nonempty words, and $b_\varnothing=0$. After $s$ letters let $h_s$ be the height and $\ell_s$ the number of selected ends read. Selection depends only on the word. Increasing gap $s$ by one increases all later levels and $H$ by one, adding $(1,h_s,\ell_s)$ to the triple. With $F_{ij}=1-zq^it^j$ we obtain
-
-```math
+$$
 G_k=\sum_w z^{d_w}q^{a_w}t^{c_w}\prod_{s=0}^{2r} F_{h_s,\ell_s}^{-1}.\tag{1}
-```
+$$
 
 The row of $w$ is its summand in (1). The direction of gap $s$ is $(h_s,\ell_s)$.
 
 ## Widths four and five: reflecting a polygon
 
-Open Problem 4.1 of [1] asks for an exchanging bijection that proves $N_{n,k}(q,t)=N_{n,k}(t,q)$. Here $N_{n,k}(q,t)$ is the sum of $q^{\mathrm{skip}}t^{\mathrm{mingarc}}$ over the noncrossing partitions of $[n]$ into $n-k+1$ blocks, so $G_k$ is the sum of $z^m N_{k+m,k}$. For $k\le2$ this is trivial, and [1] solves $k=3$ by a bijection that exchanges skip with another statistic of [1], called leap. This section treats $k=4$ and $k=5$. The bijections act on the noncrossing partitions of $[n]$ into $n-k+1$ blocks and exchange skip and mingarc. They do not use the $q,t$-symmetry. Since (skip, mingarc) generates $N_{n,k}(q,t)$ by [1, Appendix A.4], they also prove it at these two widths. They are independent of the finite table of the later sections and may differ from it pointwise.
+Open Problem 4.1 of [1] asks for an exchanging bijection that proves $N_{n,k}(q,t)=N_{n,k}(t,q)$. Here $N_{n,k}(q,t)$ is the sum of $q^{\mathrm{skip}}t^{\mathrm{mingarc}}$ over the noncrossing partitions of $[n]$ into $n-k+1$ blocks, so $G_k$ is the sum of $z^m N_{k+m,k}$. For $k\le2$ this is trivial, and [1] solves $k=3$ by a bijection that exchanges skip with another statistic of [1], called leap. This section treats $k=4$ and $k=5$. The bijections act on the noncrossing partitions of $[n]$ into $n-k+1$ blocks and exchange skip and mingarc. They do not use the $q,t$-symmetry. Since (skip, mingarc) generates $N_{n,k}(q,t)$ by [1, Appendix A.4], they also prove it at these two widths. They are separate from the finite table of the later sections and may differ from it pointwise.
 
 **Chords.** Take a convex $(k+1)$-gon with vertices $0,1,\dots,k$ in cyclic order. A chord $ij$ joins two vertices. Sides count as chords, so the pentagon has 10 chords and the hexagon has 15. Two chords cross if they meet inside the polygon, that is, if their endpoints alternate. Give every chord a weight in $\mathbb N^2$.
 
@@ -119,18 +117,14 @@ None of these theorems depends on an axiom, including Lean's three standard ones
 Use zero-based column and row indices in a diagram $\mu$ of size $k$. Let $B_\mu$ be the alphabet of its cell weights $q^it^j$, also denoting their sum, $T_\mu$ their product, and $\Pi_\mu$ the product of one minus each weight except the origin. Write $M=(1-q)(1-t)$ and $w_\mu=\prod(q^a-t^{l+1})(t^l-q^{a+1})$ over cells with arm $a$ and leg $l$.
 
 By [4, Theorems 6.1 and 6.2] at $(k,H)$, after division by $(qt)^n$, and then [5, Theorem 5.1, (75)] at $(m,r,0)$, the Hall inner products are
-
-```math
+$$
 [z^m]G_k=\langle\nabla e_{m+r},h_mh_r\rangle
 =\langle\Delta_{h_m}e_k,e_k\rangle.
-```
-
+$$
 Here $\nabla$, $\Delta_f$ and $\Delta'_f$ are diagonal on the modified Macdonald basis, with eigenvalues $T_\mu$, $f[B_\mu]$ and $f[B_\mu-1]$ [5, (21), (22)]. In [5, Theorem 5.1] with last parameter 0 the hook is $e_{r+1}$, and $\Delta'_{e_{m+r-1}}=\nabla$ in positive degree $m+r$, because $e_{m+r-1}[B_\mu-1]=T_\mu$. Width one follows directly from the empty word. See also [6, Section 3.2]. In the modified Macdonald basis the expansion coefficient of $e_k$ is $MB_\mu\Pi_\mu/w_\mu$, the pairing with $e_k$ is $T_\mu$ and the eigenvalue is $h_m[B_\mu]$. The expansion of $e_k$, the pairing and the eigenvalue are [5, (44) with $j=1$, (46) with $r=n$, and (22)]; see also [7]. Summing complete functions in $m$ gives
-
-```math
+$$
 G_k=\sum_{\mu\vdash k}\frac{T_\mu M B_\mu\Pi_\mu}{w_\mu\prod_{(i,j)\in\mu} F_{ij}}.\tag{2}
-```
-
+$$
 Transposition proves symmetry. The union of diagrams is $C_k=\{(i,j)\in\mathbb N^2:(i+1)(j+1)\le k\}$, by filling the required rectangle and extending its first row. Thus $D_k=\prod_{C_k}F_{ij}$ clears denominators. By (2), $D_kG_k$ is a polynomial in $z$ over $\mathbb Q(q,t)$, and by (1) its coefficients lie in $\mathbb Z[q,t]$. Hence $D_kG_k$ lies in $\mathbb Z[q,t,z]$.
 
 ## Every factor survives
@@ -139,12 +133,10 @@ Work over $\mathbb Q(q,t)$. For $(i,j)\in C_k$ put $A_{ij}=(F_{ij}G_k)|_{z=q^{-i
 Write $k=(j+1)L+s$, $0\le s\le j$, $h=l_j$, $\delta_b=l_b-l_{b+1}$ with $l_{j+1}=0$. Then $i<h\le L$. In the coefficient of $t^{jk}$, the numerator apart from the monomial contributes $\prod_{a=1}^{l_0}(1-q^a)$. The leg-zero cells of each row contribute $\prod_{a=1}^{\delta_b}(1-q^a)$ in the denominator, and the other second hook factors tend to $-1$ as $q\to1$. The resulting ratio tends to $(-1)^{k-l_0}l_0!/\prod_b\delta_b!$. The inverse factors in rows $b<j$ contribute sign $(-1)^{k-h}$. The last row after multiplication by $(1-q)^{h-1}$ gives $(-1)^i/(i!(h-1-i)!)$ by taking each limit separately.
 
 Multiplying instead by $(1-q)^{L-1}$ leaves only $h=L$. For $D=\sum_{b<j}\delta_b$, we have $\sum_{b<j}(b+1)\delta_b=s$ and $l_0=L+D$. Summing $(-1)^D(L+D)!/(L!\prod_{b<j}\delta_b!)$ gives $[x^s](1+x+\cdots+x^j)^{-L-1}$ by the multinomial expansion. As $s<j+1$ this is $[x^s](1-x)^{L+1}$. Hence
-
-```math
+$$
 \lim_{q\to1}(1-q)^{L-1}[t^{jk}]A_{ij}
 =\frac{(-1)^{i+s}}{i!(L-1-i)!}\binom{L+1}{s}\ne0.\tag{3}
-```
-
+$$
 Here $s\le j\le i<L$. The $F_{ij}$ are pairwise non-associate irreducible elements of $\mathbb Z[q,t,z]$. At $z=q^{-i}t^{-j}$ the numerator $D_kG_k$ equals $A_{ij}$ times the nonzero values of the other factors, and $A_{ij}$ is nonzero by (3) for $i\ge j$ and by symmetry for $i<j$. Hence no factor cancels. For $k\ge2$ the unique highest numerator degree in (1) comes from $(XP)^r$, where $a_w=0$, $c_w=r(r-1)$ and the sums of $h_s,\ell_s$ are $r,r^2$. Thus $G_k$ begins at infinity with $-(qt)^{-r}z^{-k-1}$. For $c=|C_k|$ and $u=\sum_{C_k}i$, the numerator has degree $c-k-1$ and leading coefficient $(-1)^{c+1}(qt)^{u-r}$. At width one the numerator is one.
 
 ## A finite matching independent of height
@@ -153,11 +145,9 @@ For each direction and its transpose take the larger of their maximum multiplici
 For clarity the slot count at $(i,j)$ with $i+j\le r$ is one on the axes and $1+\min(\max(i,j),r-i-j)$ elsewhere. To see this, before the first selection the height only rises. At selection $j>0$ let $K$ and $K'$ count the starts seen then and at the preceding selection, using zero initially. The new height is $A=K-K'-1$. Before the next selection there are at most $A$ descents and $B=r-K$ ascents. The $j$-th selected end has index $K'+1\ge j$, so $A+B=r-K'-1\le r-j$. In particular every direction that occurs satisfies $i+j\le r$. After reaching $i$ there are at most $i$ descents and $r-j-i$ ascents left. Each revisit requires one of each. The bound $1+\min(i,r-i-j)$ is attained by the word that starts with $(XP)^{j-1}X^{i+1}P$, repeats $PX$ exactly $\min(i,r-i-j)$ times, then appends the remaining starts and ends in order. Taking the larger count under transposition gives the stated formula.
 
 Expand (1) after multiplying by the product of one factor per slot. Its terms $U=(w,S)$, $S\subseteq B_w$, have parity $p=|S|\bmod2$, exponent $f=b_w+\sum_{u\in S}e_u$ and label $\sigma^p f$, where $\sigma$ interchanges the last two coordinates. If $C_+,C_-$ count even and odd terms by exponent, we obtain
-
-```math
+$$
 C_+(\lambda)+C_-(\sigma\lambda)=C_+(\sigma\lambda)+C_-(\lambda).\tag{4}
-```
-
+$$
 The slot product is invariant under $q\leftrightarrow t$ because $\rho$ permutes the slots, and $G_k$ is symmetric. Comparing the coefficients at $\lambda$ and $\sigma\lambda$ gives (4). This is equality of the two label counts. Order terms within each label by the tuple of positions of $X$, then by increasing binary subset mask with earlier slots in lower bits. Pair equal ranks at transposed labels, fixing diagonal labels. This gives an involution on a finite set determined by $k$ alone. The pairing preserves the first coordinate, so at excess length $m$ only terms with first coordinate at most $m$ are needed. At width seven the whole table has 141,733,920,768 terms.
 
 ## Returning to a partition
@@ -168,11 +158,11 @@ For the toggle $\tau$, find the first extra slot $u\in B_w$ belonging to $S$ or 
 This is the involution principle of Garsia and Milne [8], applied to $\mu$ and $\tau$; see also [9]. Iterate $\Phi=\tau\mu$ to the first positive return to $E$. At fixed $m$ each vector entry is at most $m$, so this permutation returns in finite time. For $y=\Phi^N x$ the first return from $x$, the relation $\Phi^{-1}=\tau\Phi\tau$ gives $\Phi^i y=\tau\Phi^{N-i}x$ for $0\le i\le N$. The toggle $\tau$ fixes $E$ pointwise and preserves its complement, so $\Phi^i y$ is outside $E$ for $0<i<N$. Thus the reverse first return takes the same time. The last toggle is trivial because its output lies in $E$, and each of the other $N-1$ toggles changes the parity. If $a$ pairings preserve parity, there are $(N-a)+(N-1)$ parity changes. Both endpoints are even, hence $a$ is odd. Reading out the gaps and inverting the stack encoding therefore exchanges the two statistics.
 
 ## Formal scope and reproduction
-The Lean proof at width six uses column coordinates, and the one at width seven certifies (4) on 132 words and 43 slots. The Lean exchange theorems at widths four, five, six and seven are unconditional for every admissible length. The general Lean result assumes (4) and also proves its equivalence to coefficient symmetry. Lean proves the integer nonvanishing identity underlying (3). The passage to residues and the Macdonald argument are proved above on paper. A purely combinatorial derivation of the general balance identity remains open here. Table 2 of [2] records a proposal by OpenAI for Problem 4, without code and still under assessment by the authors of [2]. No public copy was available on 27 December 2026.
+The Lean proof at width six uses column coordinates, and the one at width seven certifies (4) on 132 words and 43 slots. The Lean exchange theorems at widths four, five, six and seven are unconditional for every admissible length. The general Lean result assumes (4) and also proves its equivalence to coefficient symmetry. Lean proves the integer nonvanishing identity underlying (3). The passage to residues and the Macdonald argument are proved above on paper. A purely combinatorial derivation of the general balance identity remains open here. Table 2 of [2] records a proposal by OpenAI for Problem 4, without code and still under assessment by the authors of [2].
 
 As an example of the first return map $\Phi$, at width seven the partition $(1,10,11)|(2,6,7,8,9)|(3)|(4)|(5)$ returns after seven iterations as $(1,2,3,4)|(5,6,7)|(8)|(9)|(10,11)$, changing $(11,0)$ to $(0,11)$.
 
-The integer checker `verify.py` independently enumerates 26,754 partitions for $1\le k\le7$, $0\le m\le4$, checks the two coordinate conversions and tests both composition and statistics. For example at width seven the five sizes contribute 1, 28, 336, 2520 and 13860 inputs. These tests exercise the uniform rule. Run `python -I -B -X utf8 verify.py` from the unpacked directory. Append `--force-fail` to test error detection (exit status 1).
+The integer checker `verify.py` enumerates 26,754 partitions for $1\le k\le7$, $0\le m\le4$, checks the two coordinate conversions and tests both composition and statistics. For example at width seven the five sizes contribute 1, 28, 336, 2520 and 13860 inputs. These tests exercise the uniform rule. Run `python -I -B -X utf8 verify.py` from the unpacked directory. Append `--force-fail` to test error detection (exit status 1).
 
 ## AI use
 
@@ -225,9 +215,7 @@ $\{34,13,02\}\to\{04,35,35\}$, then $\{13,02\}\to\{03,35\}$, then $\{04,35\}\to\
 
 1. *Only if $n_{15}+n_{24}+n_{25}>0$.* Here $n_{04}=n_{03}=0$. The chords 02, 35, 15 have weights with coordinate sum 3, and 13, 14, 24, 25 have weights with coordinate sum 4. Put
 
-```math
-h=n_{02}+n_{35}+n_{15},\quad r=n_{13}+n_{14}+n_{24}+n_{25},\quad S=2n_{02}+n_{35}+3n_{13}+2n_{14}+n_{24}.
-```
+   $$h=n_{02}+n_{35}+n_{15},\quad r=n_{13}+n_{14}+n_{24}+n_{25},\quad S=2n_{02}+n_{35}+3n_{13}+2n_{14}+n_{24}.$$
 
    Let $i=n_{02}+n_{35}$ in each of these three cases: (i) $r=0$; (ii) $n_{25}\ge2$; (iii) $n_{25}=1$ and $n_{13}=0$ and, in addition, $n_{14}=0$ or $n_{24}>0$. Otherwise let $i=n_{02}$. Put $j=S-i$ and $e=\min(i,h-i,j)$. Add $e$ to $n_{12}$ and replace $(h,r,i,j)$ by $(h-2e,\,r+e,\,i-e,\,j-e)$. From now on $h,r,i,j$ denote the new values. Discard the old chords 02, 35, 15, 13, 14, 24, 25, and start again from $h$ chords 15 and $r$ chords 25. The first coordinate of the total weight of these $h+r$ chords must become $i+j$, which is the old $S$ minus $2e$. It is now 0, and one unit is added at a time, along $15\to35\to02$ and $25\to24\to14\to13$.
 
