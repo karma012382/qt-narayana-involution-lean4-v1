@@ -8,7 +8,7 @@ KARMA082@proton.me
 
 ## Results and files
 
-The finite signed matching and first return work at each fixed width. The reduced denominator is over the rational function field in q and t. The inner-product step uses [4, Theorems 6.1 and 6.2] and [5, Theorem 5.1]. Table 2 of [2] records a proposal by OpenAI for Problem 4, without code and still under assessment by the authors of [2]. No public copy was available on 27 December 2026. [Problem statement](https://github.com/SwagCai/qtBench/blob/main/problems/exchanging_bijection/polyomino_area_bounce_exchange/problem.md)
+The finite signed matching and first return work at each fixed width. The reduced denominator is over the rational function field in q and t. The inner-product step uses [4, Theorems 6.1 and 6.2] and [5, Theorem 5.1]. Table 2 of [2] records a proposal by OpenAI for Problem 4, without code and still under assessment by the authors of [2]. [Problem statement](https://github.com/SwagCai/qtBench/blob/main/problems/exchanging_bijection/polyomino_area_bounce_exchange/problem.md)
 
 | Source under lean/ | Scope |
 |---|---|
