@@ -56,3 +56,7 @@ Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof se
 [8] A. M. Garsia and S. C. Milne. Method for constructing bijections for classical partition identities. Proc. Nat. Acad. Sci. USA 78 (1981), 2026-2028.
 
 [9] N. A. Loehr. An outrageous bijective proof of the q,t-symmetry property of Macdonald polynomials. [arXiv:2612.15693](https://arxiv.org/abs/2612.15693).
+
+## Contact
+
+If you build on these results, please cite this release and let us know: https://thebenchmarque.com/karma-research#krForm
